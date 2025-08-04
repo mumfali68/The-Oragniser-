@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    @apply font-sans text-navy bg-cream;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold text-navy;
+    letter-spacing: -0.025em;
+  }
+  
+  h1 {
+    @apply text-5xl md:text-6xl;
+  }
+  
+  h2 {
+    @apply text-4xl md:text-5xl;
+  }
+  
+  h3 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  p {
+    @apply text-lg md:text-xl text-navy/90;
+  }
+  
+  .font-display {
+    @apply font-serif;
+  }
+  
+  /* WCAG compliant contrast */
+  .text-navy-on-gold {
+    @apply text-navy;
+  }
+  
+  .text-gold-on-navy {
+    @apply text-gold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-8 py-3 rounded-2xl font-medium text-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-gold-300 text-navy hover:bg-gold-200 focus:ring-gold-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-gold-300 text-gold-300 hover:bg-gold-300/10 focus:ring-gold-300;
+  }
+  
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+  
+  .container-narrow {
+    @apply container mx-auto px-4 max-w-5xl;
+  }
+  
+  .gold-divider {
+    @apply w-24 h-1 bg-gold-300 mx-auto my-8 rounded-full;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-ease-out {
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .gold-highlight {
+    @apply relative inline-block;
+  }
+  
+  .gold-highlight::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-2 bg-gold-100 -z-10;
+    transform: scaleX(0.95) translateY(4px);
+  }
+}
+
+/* Add smooth transition for hover effects */
+a, button {
+  transition: all 0.3s ease;
+}
